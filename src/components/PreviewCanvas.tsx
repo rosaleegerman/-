@@ -31,6 +31,45 @@ import {
 } from 'firebase/auth';
 import { db, auth, handleFirestoreError, OperationType } from '../lib/firebase';
 
+// 서울특별시교육청 나이스 학원·교습소 정보조회에 공개된 교습비.
+const reportedTuition = [
+  {
+    school: '폴몬트학원',
+    effectiveDate: '2026. 9. 17.',
+    courses: [
+      { name: '고등과학', minutes: 1386, fee: 300000 },
+      { name: '고등국어', minutes: 2016, fee: 420000 },
+      { name: '고등논술', minutes: 1638, fee: 350000 },
+      { name: '고등사회', minutes: 1386, fee: 300000 },
+      { name: '고등수학', minutes: 2016, fee: 420000 },
+      { name: '고등영어', minutes: 2016, fee: 420000 },
+      { name: '고등통합수학', minutes: 2142, fee: 450000 },
+      { name: '제2외국어A(고등)', minutes: 1512, fee: 320000 },
+      { name: '제2외국어B(고등)', minutes: 1638, fee: 350000 },
+      { name: '제2외국어C(고등)', minutes: 1764, fee: 380000 },
+    ],
+  },
+  {
+    school: '살롱드폴몬트학원',
+    effectiveDate: '2026. 9. 14.',
+    courses: [
+      { name: '고등국어', minutes: 2016, fee: 420000 },
+      { name: '고등수학', minutes: 2016, fee: 420000 },
+      { name: '고등영어', minutes: 2016, fee: 420000 },
+      { name: '과학(고등)', minutes: 1386, fee: 300000 },
+      { name: '논술(고등)', minutes: 1638, fee: 350000 },
+      { name: '사회(고등)', minutes: 1386, fee: 300000 },
+      { name: '제2외국어A(고등)', minutes: 1512, fee: 320000 },
+      { name: '제2외국어B(고등)', minutes: 1638, fee: 350000 },
+      { name: '제2외국어C(고등)', minutes: 1764, fee: 380000 },
+      { name: '중등국어', minutes: 1512, fee: 300000 },
+      { name: '중등수학', minutes: 1512, fee: 300000 },
+      { name: '중등영어', minutes: 1512, fee: 300000 },
+      { name: '통합수학(고등)', minutes: 2142, fee: 450000 },
+    ],
+  },
+];
+
 interface PreviewCanvasProps {
   data: WebsiteData;
   viewMode: DeviceViewMode;
@@ -1287,12 +1326,12 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-left">
               <span className="text-lg font-black tracking-tight" style={{ color: theme.textColor }}>
-                VOLLMOND<span className="text-xs ml-1 font-normal opacity-70">[폴몬트]</span><span style={{ color: theme.primaryColor }}>.</span>
+                (주)폴몬트교육/살롱드폴몬트학원
               </span>
               <div className="mt-1 flex flex-wrap gap-x-3 text-[11px] opacity-60 text-zinc-400">
                 <span>대표: 이로사</span>
                 <span className="opacity-30">|</span>
-                <span>사업자 등록번호: 235-94-01846/365-98-01844</span>
+                <span>사업자 등록번호: 243-86-04005 / 365-98-01844</span>
                 <span className="opacity-30">|</span>
                 <span>학원설립운영 등록번호: 제2022-41호/제2025-27호</span>
               </div>
@@ -1992,7 +2031,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
             onClick={() => setShowTuitionPopup(false)}
           >
             <div 
-              className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative animate-scale-up"
+              className="w-full max-w-lg max-h-[85vh] bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative animate-scale-up"
               style={{ fontFamily: theme.fontFamily === 'serif' ? 'Georgia, Cambria, serif' : 'system-ui, sans-serif' }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -2018,83 +2057,45 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   수강료 안내
                 </h2>
                 <p className="text-xs text-zinc-450 mt-1 font-sans text-zinc-400">
-                  폴몬트 아카데미의 각 교육과정별 상세 수강료 내역입니다.
+                  서울특별시교육청 신고 교습비 · 교습기간 1개월
                 </p>
               </div>
 
-              <div className="p-6 bg-zinc-950">
-                <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
-                  <table className="w-full border-collapse text-left text-xs md:text-sm">
-                    <thead>
-                      <tr className="bg-zinc-850/65 border-b border-zinc-800 text-zinc-400 font-extrabold uppercase tracking-wider text-[11px]">
-                        <th className="px-4 py-3 md:px-5">구분 / 교육 과정</th>
-                        <th className="px-4 py-3 md:px-5 text-right">월 수강료</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-zinc-800/40 text-zinc-300 font-medium font-sans">
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                          <span>고등학생 내신대비 전공어</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          350,000원
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                          <span>고등학생 영어</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          400,000원
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                          <span>고등학생 수학</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          450,000원
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-505 bg-amber-500" />
-                          <span>중학생 영어</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          350,000원
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                          <span>중학생 수학</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          370,000원
-                        </td>
-                      </tr>
-                      <tr className="hover:bg-zinc-800/30 transition-colors">
-                        <td className="px-4 py-3.5 md:px-5 flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                          <span>자격증 대비반</span>
-                        </td>
-                        <td className="px-4 py-3.5 md:px-5 text-right font-bold text-amber-300 font-mono text-zinc-200">
-                          400,000원
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-
-                <div className="mt-4 p-3.5 bg-amber-500/[0.04] rounded-xl border border-amber-500/10 text-left">
-                  <p className="text-[11px] text-zinc-400 leading-relaxed font-sans">
-                    * 모든 수강료는 교재비가 포함되지 않은 부가세 면세 금액입니다.
-                  </p>
-                </div>
+              <div className="space-y-6 overflow-y-auto bg-zinc-950 p-4 sm:p-6">
+                {reportedTuition.map(({ school, effectiveDate, courses }) => (
+                  <section key={school} className="space-y-2 text-left">
+                    <h3 className="text-sm font-bold text-white">{school}</h3>
+                    <p className="text-xs text-zinc-400">교습비 적용일 {effectiveDate}</p>
+                    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+                      <table aria-label={school + ' 신고 교습비'} className="w-full border-collapse text-left text-xs">
+                        <thead className="bg-zinc-800 text-zinc-300">
+                          <tr>
+                            <th scope="col" className="px-2 py-3 sm:px-4">신고 과목</th>
+                            <th scope="col" className="px-2 py-3 text-right sm:px-4">총 교습시간</th>
+                            <th scope="col" className="px-2 py-3 text-right sm:px-4">교습비</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-zinc-800 text-zinc-300">
+                          {courses.map(({ name, minutes, fee }) => (
+                            <tr key={name}>
+                              <th scope="row" className="px-2 py-2.5 font-medium sm:px-4">{name}</th>
+                              <td className="whitespace-nowrap px-2 py-2.5 text-right sm:px-4">{minutes.toLocaleString('ko-KR')}분</td>
+                              <td className="whitespace-nowrap px-2 py-2.5 text-right font-bold text-amber-300 sm:px-4">{fee.toLocaleString('ko-KR')}원</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </section>
+                ))}
+                <a
+                  href="https://hakwon.neis.go.kr/nxui/index.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs text-amber-300 underline"
+                >
+                  나이스 학원·교습소 정보조회 <Icons.ExternalLink size={13} aria-hidden="true" />
+                </a>
               </div>
 
               <div className="p-4 bg-zinc-900 border-t border-zinc-850 flex items-center justify-end">
