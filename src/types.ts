@@ -92,6 +92,7 @@ export interface Notice {
   content: string;
   createdAt: string;
   attachments?: AttachmentItem[];
+  registrationUrl?: string;
 }
 
 export interface StatItem {

@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react';
 import { WebsiteData, DeviceViewMode, CMSPost, BoardPost, Notice, AttachmentItem } from '../types';
 import * as Icons from 'lucide-react';
+import { daeilAdmissionNotice } from '../daeilAdmissionNotice';
 import defaultHeroImage from '../../public/assets/images/blue_sky_moon_1779892119976.png';
 import kakaotalkQrCode from '../../public/assets/images/kakaotalk_qr_code_1779893911603.png';
 
@@ -63,7 +64,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
 
   // --- 공지사항전용 상태 변수들 ---
   const [showNoticePopup, setShowNoticePopup] = useState(false);
-  const [notices, setNotices] = useState<Notice[]>([]);
+  const [notices, setNotices] = useState<Notice[]>([daeilAdmissionNotice]);
   const [selectedNotice, setSelectedNotice] = useState<Notice | null>(null);
   const [showCreateNoticeModal, setShowCreateNoticeModal] = useState(false);
   const [isSubmittingNotice, setIsSubmittingNotice] = useState(false);
@@ -188,7 +189,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
   useEffect(() => {
     const q = collection(db, 'notices');
     const unsubscribe = onSnapshot(q, (snapshot) => {
-      const noticesList: Notice[] = [];
+      const noticesList: Notice[] = [daeilAdmissionNotice];
       snapshot.forEach((doc) => {
         noticesList.push({ id: doc.id, ...doc.data() } as Notice);
       });
@@ -1649,6 +1650,16 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     <div className="text-zinc-305 text-sm leading-relaxed whitespace-pre-wrap font-medium break-keep text-left text-zinc-300">
                       {selectedNotice.content}
                     </div>
+                    {selectedNotice.registrationUrl && (
+                      <a
+                        href={selectedNotice.registrationUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2.5 text-sm font-bold text-zinc-950 hover:bg-emerald-300"
+                      >
+                        네이버폼으로 신청하기 <Icons.ExternalLink size={15} aria-hidden="true" />
+                      </a>
+                    )}
 
                     {/* 사진 첨부 갤러리 */}
                     {selectedNotice.attachments && selectedNotice.attachments.filter(a => a.type.startsWith('image/')).length > 0 && (
@@ -1747,7 +1758,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                                   <span className="text-zinc-300 font-medium">
                                     {new Date(notice.createdAt).toLocaleDateString()}
                                   </span>
-                                  {currentUser?.role === 'admin' && (
+                                  {currentUser?.role === 'admin' && notice.id !== daeilAdmissionNotice.id && (
                                     <button 
                                       onClick={(e) => {
                                         e.stopPropagation();
