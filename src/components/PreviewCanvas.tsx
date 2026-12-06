@@ -1433,11 +1433,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     <div className="space-y-3.5">
                       {[
                         {
-                          subject: '영어',
-                          teacher: '모니카 T',
-                          desc: '[기말고사 대비] 대일43기- 토10-13시(+) / 이화33기- 일15-18시(+)',
-                          price: '4회 350,000원',
-                        },
+                          
                         {
                           subject: '수학',
                           teacher: '장은미 T',
@@ -1469,10 +1465,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                           price: '4회 350,000원',
                         },
                         {
-                          subject: '러시아어',
-                          teacher: '반성윤 T',
-                          desc: '[기말고사 대비] 대일43기 토14-17(+) / 대일41기 토10-12(+)',
-                          price: '4회 350,000원',
+                          
                         }
                       ].map((item, idx) => (
                         <div 
@@ -2295,19 +2288,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     </div>
                   </div>
 
-                  {/* 반성윤 T (러시아어) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">반성윤 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-305">러시아어</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>서울대학교 노어노문학과 졸업</li>
-                        <li>카자흐스탄 11년 거주</li>
-                      </ul>
-                    </div>
-                  </div>
+                  
 
                   {/* 장은미 T (수학) */}
                   <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
@@ -2324,16 +2305,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     </div>
                   </div>
 
-                  {/* 모니카 T (영어) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">모니카 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-indigo-400">영어</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>現 목동 재수종합반 영어 강사</li>
-                        <li className="text-zinc-300 font-medium">現 폴몬트학원 외고 내신 전문</li>
+               
                       </ul>
                     </div>
                   </div>
