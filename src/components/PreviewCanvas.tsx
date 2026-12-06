@@ -1425,7 +1425,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   }`}
                   style={{ borderBottomColor: activeCourseTab === 'certificate' ? theme.primaryColor : 'transparent' }}
                 >
-                  자격증 대비반
+                  실용외국어 클래스
                 </button>
               </div>
 
@@ -1443,32 +1443,38 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                         {
                           subject: '수학',
                           teacher: '장은미 T',
-                          desc: '[기말고사 대비] 토요일 16:30-19:30 / 월요일 18-21시 / 클리닉-화요일 19-22시',
-                          price: '4주 450,000원',
+                          desc: '대일외고 44기\n수요일 10:00–14:00 (간식 시간 20분 포함, 간식은 개별 해결)\n토요일 19:30–22:00\n클리닉 매주 월요일 (2~3시간 예정)',
+                          price: '450,000원',
+                        },
+                        {
+                          subject: '수학 · 수능반',
+                          teacher: '장은미 T',
+                          desc: '이화외고 34기\n토요일 17:00–19:30\n월요일 19:00–22:00',
+                          price: '450,000원',
                         },
                         {
                           subject: '독일어',
                           teacher: '이로사 T',
-                          desc: '[기말고사 대비] 대일 43기 토14-17(+) / 대일42기 토 18:30-21:30(+) / 대일41기 월 19-22(+)',
-                          price: '4회 350,000원',
+                          desc: '대일외고 44기 토요일 10:00–13:00\n대일외고 43기 토요일 14:00–17:00\n대일외고 42기 토요일 18:30–21:30\n이화외고 36기 월요일 10:00–13:00',
+                          price: '350,000원',
                         },
                         {
                           subject: '스페인어',
                           teacher: '디오 T',
-                          desc: '[기말고사 대비] 대일 43기 토 18:30-21:30(+) / 대일42기 토 13:30-16:30(+) / 대일41기 토 9:30-12:30(+)',
-                          price: '4회 350,000원',
+                          desc: '대일외고 43기 토요일 18:30–21:30\n대일외고 42기 토요일 13:30–16:30\n대일외고 44기 토요일 09:30–12:30',
+                          price: '350,000원',
                         },
                         {
                           subject: '프랑스어',
                           teacher: '엠마 T',
-                          desc: '[기말고사 대비] 대일 43기 토14-17(+) / 대일42기 토10-13(+) / 대일41기 토18-21(+)',
-                          price: '4회 350,000원',
+                          desc: '대일외고 43기 토요일 14:00–17:00\n대일외고 42기 토요일 10:00–13:00\n대일외고 44기 토요일 18:00–21:00',
+                          price: '350,000원',
                         },
                         {
                           subject: '중국어',
                           teacher: '최수원 T',
-                          desc: '[기말고사 대비] 대일43기 토14-17(+) / 이화35기 일14-17(+)',
-                          price: '4회 350,000원',
+                          desc: '예비 2학년 + HSK 과정반 일요일 09:00–12:00\n예비 1학년 토요일 14:00–17:00',
+                          price: '350,000원',
                         },
                       ].map((item, idx) => (
                         <div 
@@ -1481,11 +1487,11 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                               <span className="text-xs opacity-50">|</span>
                               <span className="text-xs font-semibold" style={{ color: theme.primaryColor }}>{item.teacher}</span>
                             </div>
-                            <p className="text-xs text-zinc-400 break-keep">{item.desc}</p>
+                            <p className="whitespace-pre-line text-xs leading-relaxed text-zinc-400 break-keep">{item.desc}</p>
                           </div>
                           <div className="text-right flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t border-zinc-800 sm:border-0 pt-2 sm:pt-0">
                             <span className="text-[10px] text-zinc-500 uppercase sm:mb-0.5 font-bold">수강 금액</span>
-                            <span className="text-sm font-black text-white" style={{ color: theme.textColor }}>
+                            <span className="shrink-0 whitespace-nowrap text-sm font-black text-white">
                               {item.price}
                             </span>
                           </div>
@@ -1497,22 +1503,52 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   <div>
                     <h3 className="text-xs font-bold tracking-wider text-zinc-400 mb-3 uppercase flex items-center gap-1.5">
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.primaryColor }}></span>
-                      자격증 대비반 시간 표 안내
+                      실용외국어 클래스 시간표
                     </h3>
                     
                     <div className="space-y-3.5">
                       {[
                         {
+                          subject: '독일어 첫 시작반',
+                          teacher: '이로사 T',
+                          desc: '1/4 개강 · 8주 과정\n매주 월·수요일 14:00–15:30',
+                          price: '250,000원',
+                        },
+                        {
+                          subject: '독일어 자격증 시작반 (A2)',
+                          teacher: '이로사 T',
+                          desc: '1/4 개강 · 8주 과정\n매주 월·수요일 17:00–19:00',
+                          price: '290,000원',
+                        },
+                        {
+                          subject: '독일어 자격증 합격반 (B1)',
+                          teacher: '이로사 T',
+                          desc: '1/5 개강 · 8주 과정\n매주 화·목요일 16:00–18:30',
+                          price: '320,000원',
+                        },
+                        {
+                          subject: '스페인어 A2',
+                          teacher: '디오 T',
+                          desc: '매주 화·목요일 19:00–20:30',
+                          price: '300,000원',
+                        },
+                        {
+                          subject: '스페인어 B1',
+                          teacher: '디오 T',
+                          desc: '매주 월·수요일 19:00–20:30',
+                          price: '300,000원',
+                        },
+                        {
                           subject: '독일어',
                           teacher: '이로사 T',
                           desc: '[B1 대비반] 매주 목요일 18-21시 (영상 수강 가능 / 자체 제작 교재)',
-                          price: '4회 400,000원',
+                          price: '400,000원',
                         },
                         {
                           subject: '독일어',
                           teacher: '이로사 T',
                           desc: '[B2 대비반] 매주 금요일 18-21시 (영상 수강 가능 / 자체 제작 교재)',
-                          price: '4회 400,000원',
+                          price: '400,000원',
                         }
                       ].map((item, idx) => (
                         <div 
@@ -1525,11 +1561,11 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                               <span className="text-xs opacity-50">|</span>
                               <span className="text-xs font-semibold" style={{ color: theme.primaryColor }}>{item.teacher}</span>
                             </div>
-                            <p className="text-xs text-zinc-400 break-keep">{item.desc}</p>
+                            <p className="whitespace-pre-line text-xs leading-relaxed text-zinc-400 break-keep">{item.desc}</p>
                           </div>
                           <div className="text-right flex sm:flex-col items-center sm:items-end justify-between sm:justify-center border-t border-zinc-800 sm:border-0 pt-2 sm:pt-0">
                             <span className="text-[10px] text-zinc-500 uppercase sm:mb-0.5 font-bold">수강 금액</span>
-                            <span className="text-sm font-black text-white" style={{ color: theme.textColor }}>
+                            <span className="shrink-0 whitespace-nowrap text-sm font-black text-white">
                               {item.price}
                             </span>
                           </div>
@@ -1545,6 +1581,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
               {/* 푸터 영역 */}
               <div className="p-4 bg-zinc-900 border-t border-zinc-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
                 <div className="flex flex-col gap-0.5 text-[10.5px] text-zinc-500 leading-relaxed font-medium">
+                  <span className="font-bold text-zinc-300">* 수강료는 4주 기준입니다.</span>
                   <span>* 정원 초과 시 영상 수강 가능</span>
                   <span>* 개인 별 대면 보강 불가능 - 영상으로 보강</span>
                   <span>* 수업 2회 이상 수강 시 환불 불가능 (서울시 교육청 환불 기준 준수)</span>
