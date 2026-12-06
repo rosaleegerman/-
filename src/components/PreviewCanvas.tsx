@@ -57,7 +57,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
   const [selectedPost, setSelectedPost] = useState<CMSPost | null>(null);
   const [showCourseInfo, setShowCourseInfo] = useState(false);
   const [showRegistrationPopup, setShowRegistrationPopup] = useState(false);
-  const [showTeachersPopup, setShowTeachersPopup] = useState(false);
   const [showVideoPopup, setShowVideoPopup] = useState(false);
   const [showMobileMenu, setShowMobileMenu] = useState(false);
   const [activeCourseTab, setActiveCourseTab] = useState<'regular' | 'certificate'>('regular');
@@ -866,11 +865,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
               수강 신청
             </a>
             <a 
-              href="#preview-hero" 
-              onClick={(e) => {
-                e.preventDefault();
-                setShowTeachersPopup(true);
-              }}
+              href="./teachers.html"
               className="hover:opacity-80 transition-opacity" 
               style={{ color: theme.textColor }}
             >
@@ -1433,8 +1428,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     <div className="space-y-3.5">
                       {[
                         {
-                          
-                        {
                           subject: '수학',
                           teacher: '장은미 T',
                           desc: '[기말고사 대비] 토요일 16:30-19:30 / 월요일 18-21시 / 클리닉-화요일 19-22시',
@@ -1464,9 +1457,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                           desc: '[기말고사 대비] 대일43기 토14-17(+) / 이화35기 일14-17(+)',
                           price: '4회 350,000원',
                         },
-                        {
-                          
-                        }
                       ].map((item, idx) => (
                         <div 
                           key={idx}
@@ -2162,169 +2152,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
           </div>
         )}
 
-        {showTeachersPopup && (
-          <div 
-            className={`${viewMode === 'desktop' ? 'fixed' : 'absolute'} inset-0 bg-black/95 backdrop-blur-sm flex items-start md:items-center justify-center p-4 pt-10 md:pt-4 z-50 overflow-y-auto animate-fade-in`}
-            onClick={() => setShowTeachersPopup(false)}
-          >
-            <div 
-              className="w-full max-w-3xl bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden flex flex-col shadow-2xl relative max-h-[90vh]"
-              style={{ fontFamily: theme.fontFamily === 'serif' ? 'Georgia, Cambria, serif' : 'system-ui, sans-serif' }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* 장식용 탑 디자인 바 */}
-              <div className="h-1.5 w-full animate-pulse" style={{ backgroundColor: theme.primaryColor }} />
-
-              {/* 닫기 버튼 */}
-              <button 
-                onClick={() => setShowTeachersPopup(false)}
-                className="absolute top-4 right-4 text-zinc-400 hover:text-white bg-zinc-800 hover:bg-zinc-700 p-2 rounded-full transition-all z-10"
-              >
-                <Icons.X size={15} />
-              </button>
-
-              {/* 헤더 */}
-              <div className="px-6 pt-6 pb-4 border-b border-zinc-850 text-left">
-                <span className="text-[10px] font-bold tracking-widest uppercase" style={{ color: theme.primaryColor }}>
-                  VOLLMOND FACULTY
-                </span>
-                <h3 className="text-lg font-black text-white mt-1">폴몬트 학원 최정예 강사진 소개</h3>
-                <p className="text-[11px] text-zinc-500 mt-1">최고의 전문성과 검증된 교육 약력으로 학생들을 최우선 밀착 지도합니다.</p>
-              </div>
-
-              {/* 본문 콘텐츠 스크롤 영역 */}
-              <div className="p-6 overflow-y-auto space-y-5 max-h-[60vh] md:max-h-[65vh]">
-                {/* 1. 원장 이로사 T (독일어) - 단독 하이라이트 */}
-                <div 
-                  className="p-5 rounded-lg border relative overflow-hidden bg-zinc-950/40"
-                  style={{ borderColor: `${theme.primaryColor}30` }}
-                >
-                  <div className="absolute top-0 right-0 px-3 py-1 text-[9px] font-black tracking-widest uppercase rounded-bl-lg text-white" style={{ backgroundColor: theme.primaryColor }}>
-                    DIRECTOR
-                  </div>
-                  
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-base font-extrabold text-white">이로사 T</span>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300" style={{ color: theme.primaryColor }}>원장 · 독일어</span>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                    {/* 학력 정보 */}
-                    <div className="space-y-1.5">
-                      <h5 className="font-bold text-zinc-400 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
-                        <Icons.GraduationCap size={13} style={{ color: theme.primaryColor }} /> 학력 및 소지 자격
-                      </h5>
-                      <ul className="space-y-1 text-zinc-300 pl-4 list-disc list-outside">
-                        <li>한국외국어대학교 독일어과 학사</li>
-                        <li>서울대학교 독일어교육과 석사</li>
-                        <li>Heidelberg대학교 정치/철학</li>
-                        <li>중등정교사자격증2급 소지</li>
-                        <li>Goethe Zertifikat C2 소지</li>
-                        <li>DSH 3 소지</li>
-                      </ul>
-                    </div>
-
-                    {/* 경력 정보 */}
-                    <div className="space-y-1.5">
-                      <h5 className="font-bold text-zinc-400 flex items-center gap-1.5 text-[11px] uppercase tracking-wider">
-                        <Icons.Award size={13} style={{ color: theme.primaryColor }} /> 강사 경력 사항
-                      </h5>
-                      <ul className="space-y-1 text-zinc-300 pl-4 list-disc list-outside">
-                        <li className="font-semibold text-white">독일어 강사 경력 16년</li>
-                        <li>영어 강사 경력 10년</li>
-                        <li>일본어 능력시험 JLPT 1급 보유</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                {/* 2. 일반 강사진 2컬럼 그리드 */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {/* 디오 T (스페인어) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">디오 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-305">스페인어</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>한국외국어대학교 스페인어 전공</li>
-                        <li>스페인어권 국가 초/중/고 졸업</li>
-                        <li>스페인어 전문 통역가 자격</li>
-                        <li>ECK교육 DELE 인터넷 강의 제작</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* 엠마 T (프랑스어) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">엠마 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-305">프랑스어</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>프랑스 낭트상급예술대학교 졸업</li>
-                        <li>시원스쿨 프랑스어 대표 강사</li>
-                        <li>&lt;Go독학 프랑스어 단어장&gt; 저자</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  {/* 최수원 T (중국어) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">최수원 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-zinc-305">중국어</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>한국외국어대학교 중국어과 졸업</li>
-                        <li>외고 중국어과 출신</li>
-                        <li>前 해커스 연구원</li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  
-
-                  {/* 장은미 T (수학) */}
-                  <div className="p-4 rounded-lg bg-zinc-950/20 border border-zinc-800/60 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between mb-2.5 pb-2 border-b border-zinc-900">
-                        <span className="font-bold text-sm text-white">장은미 T</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-zinc-800 text-emerald-400">수학</span>
-                      </div>
-                      <ul className="text-xs text-zinc-400 space-y-1.5 pl-3.5 list-disc list-outside">
-                        <li>前 대치우리 수학 전문 강사</li>
-                        <li>前 목동A학원 재수 종합반 수학 강사</li>
-                        <li className="text-zinc-300 font-medium">現 폴몬트학원 수학 전임 강사</li>
-                      </ul>
-                    </div>
-                  </div>
-
-               
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* 하단 닫기 기능 바구니 */}
-              <div className="p-4 bg-zinc-950/80 border-t border-zinc-800 flex items-center justify-end">
-                <button 
-                  onClick={() => setShowTeachersPopup(false)}
-                  className="px-6 py-2 bg-zinc-800 hover:bg-zinc-700 text-white rounded text-xs font-bold transition-all shadow-md"
-                >
-                  닫기
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
         {showVideoPopup && (
           <div 
             className={`${viewMode === 'desktop' ? 'fixed' : 'absolute'} inset-0 bg-black/90 backdrop-blur-sm flex items-start md:items-center justify-center p-4 pt-10 md:pt-4 z-[60] overflow-y-auto animate-fade-in`}
@@ -2458,16 +2285,12 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 <Icons.ChevronRight size={16} className="opacity-50" />
               </button>
 
-              <button 
-                onClick={() => {
-                  setShowMobileMenu(false);
-                  setShowTeachersPopup(true);
-                }}
+              <a href="./teachers.html" onClick={() => setShowMobileMenu(false)}
                 className="py-3 text-lg font-bold border-b border-zinc-900 text-zinc-300 hover:text-white flex items-center justify-between"
               >
                 <span>강사 소개</span>
                 <Icons.ChevronRight size={16} className="opacity-50" />
-              </button>
+              </a>
 
               <button 
                 onClick={() => {
