@@ -1018,7 +1018,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
               >
                 {hero.subtitle}
               </p>
-              <div className="mt-8 flex items-center gap-4">
+              <div className="mt-8 flex flex-col items-start gap-3">
                 <a 
                   href="#courses"
                   onClick={(e) => {
@@ -1034,6 +1034,18 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   {hero.ctaText}
                   <Icons.ArrowRight size={16} />
                 </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedNotice(daeilAdmissionNotice);
+                    setShowNoticePopup(true);
+                  }}
+                  className={`inline-flex items-center gap-2 border px-6 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 ${getRadiusClass()}`}
+                  style={{ borderColor: theme.primaryColor, color: theme.textColor }}
+                >
+                  신입생 모집
+                  <Icons.ArrowRight size={16} aria-hidden="true" />
+                </button>
               </div>
             </div>
 
