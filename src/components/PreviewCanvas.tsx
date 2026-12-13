@@ -70,6 +70,8 @@ const reportedTuition = [
   },
 ];
 
+const salonYoutubeUrl = 'https://www.youtube.com/@vollmond_institute';
+
 interface PreviewCanvasProps {
   data: WebsiteData;
   viewMode: DeviceViewMode;
@@ -879,7 +881,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
             </span>
           </div>
           
-          <nav className="hidden sm:flex items-center gap-6 text-sm font-medium">
+          <nav className="hidden sm:flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-medium lg:gap-x-6">
             <a href="#about" className="hover:opacity-80 transition-opacity" style={{ color: theme.textColor }}>학원 소개</a>
             <a 
               href="#notices" 
@@ -921,6 +923,16 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
               style={{ color: theme.textColor }}
             >
               영상 강의
+            </a>
+            <a
+              href={salonYoutubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap hover:opacity-80 transition-opacity"
+              style={{ color: theme.textColor }}
+            >
+              <Icons.Youtube size={16} aria-hidden="true" />
+              유튜브 살롱드 폴몬트
             </a>
             <a 
               href="#board" 
@@ -2397,6 +2409,20 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </span>
                 <Icons.ChevronRight size={16} className="opacity-50" />
               </button>
+
+              <a
+                href={salonYoutubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setShowMobileMenu(false)}
+                className="py-3 text-lg font-bold border-b border-zinc-900 text-zinc-300 hover:text-white flex items-center justify-between"
+              >
+                <span className="flex items-center gap-2">
+                  <Icons.Youtube size={18} aria-hidden="true" />
+                  유튜브 살롱드 폴몬트
+                </span>
+                <Icons.ExternalLink size={16} className="opacity-50" aria-hidden="true" />
+              </a>
 
               <button 
                 onClick={() => {
