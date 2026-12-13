@@ -880,7 +880,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
           </div>
           
           <nav className="hidden sm:flex items-center gap-6 text-sm font-medium">
-            <a href="#about" className="hover:opacity-80 transition-opacity" style={{ color: theme.textColor }}>학원소개</a>
+            <a href="#about" className="hover:opacity-80 transition-opacity" style={{ color: theme.textColor }}>학원 소개</a>
             <a 
               href="#notices" 
               onClick={(e) => {
@@ -1112,11 +1112,38 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
         {/* -------------------- STATS / INFO -------------------- */}
         <section 
           id="about"
-          className="px-6 py-10 border-b cursor-pointer"
+          className="px-6 py-12 border-b md:py-16"
           style={{ borderColor: `${theme.primaryColor}10` }}
-          onClick={() => onFocusSection('hero')}
         >
-          <div className="max-w-4xl mx-auto grid grid-cols-3 gap-4 text-center">
+          <div className="mx-auto max-w-4xl">
+            <h2 className="text-2xl font-bold md:text-3xl" style={{ color: theme.textColor }}>학원 소개</h2>
+            <p className="mt-3 text-lg font-semibold md:text-xl" style={{ color: theme.textColor }}>
+              외고 전공어와 수학에 집중합니다
+            </p>
+            <div className="mt-5 space-y-4 text-sm leading-relaxed md:text-base" style={{ color: theme.textColor }}>
+              <p>
+                주식회사 폴몬트교육과 살롱드폴몬트학원은 같은 교육 기업이 운영하는 하나의 교육 브랜드입니다.
+                두 학원 모두 성신여대입구역 가까이에 있으며, 대일외고와 이화외고 학생들의 전공어와 수학을 전문으로 지도합니다.
+              </p>
+              <p>
+                외고에서는 학교와 학년의 교육과정에 따라 전공어 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다.
+                고교학점제 아래에서 과목 선택과 내신 관리를 함께 고민해야 하는 만큼, 폴몬트는 외고 생활의 핵심인 전공어와 수학을 입학 준비 단계부터 꾸준히 지도합니다.
+              </p>
+              <p>
+                외국어 실력은 전공어 수업의 출발점입니다. 외고 내신을 지도하려면 학교별 출제 경향과 평가 기준을 정확히 읽고,
+                시험에서 요구하는 답안을 학생이 직접 써낼 때까지 연습시킬 수 있어야 합니다.
+                폴몬트 강사진은 전업으로 교육에 전념하며, 기출을 연구하고 수업 자료를 직접 만들고 학생의 답안을 살핍니다.
+              </p>
+              <p>
+                같은 반에서도 학생마다 막히는 지점이 다릅니다. 한 명 한 명이 어디에서 틀렸는지, 무엇을 다시 연습해야 하는지 끝까지 살피는 것이 폴몬트의 수업입니다.
+              </p>
+            </div>
+            <div className="mt-6 rounded-lg border-l-4 px-5 py-4" style={{ borderColor: theme.primaryColor, backgroundColor: `${theme.primaryColor}12`, color: theme.textColor }}>
+              <h3 className="text-base font-bold md:text-lg">대일외고 전공어 내신 1등급 배출</h3>
+              <p className="mt-1.5 text-sm leading-relaxed">대일외고 42기와 43기에서 폴몬트 수강생이 독일어 내신 만점과 1등급 성과를 냈습니다.</p>
+            </div>
+          </div>
+          <div className="mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-4 text-center" onClick={() => onFocusSection('hero')}>
             {(data.stats || []).map((stat) => (
               <div key={stat.id} className="p-4 bg-opacity-20 rounded-lg" style={{ backgroundColor: `${theme.primaryColor}05` }}>
                 <div className="text-2xl md:text-3xl font-black" style={{ color: theme.primaryColor }}>{stat.value}</div>
