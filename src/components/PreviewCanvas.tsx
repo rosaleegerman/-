@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { WebsiteData, DeviceViewMode, CMSPost, BoardPost, Notice, AttachmentItem } from '../types';
 import * as Icons from 'lucide-react';
 import { daeilAdmissionNotice } from '../daeilAdmissionNotice';
-import defaultHeroImage from '../../public/assets/images/blue_sky_moon_1779892119976.png';
+import defaultHeroImage from '../../public/assets/images/vollmond-major-language-2027.webp';
 import kakaotalkQrCode from '../../public/assets/images/kakaotalk_qr_code_1779893911603.png';
 
 import { 
@@ -1110,8 +1110,8 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   }}
                 >
                   <img 
-                    src={hero.imageUrl && (hero.imageUrl.includes('blue_sky_moon_1779892119976.png') || hero.imageUrl.endsWith('blue_sky_moon_1779892119976.png')) ? defaultHeroImage : hero.imageUrl} 
-                    alt="Hero Graphics" 
+                    src={hero.imageUrl && (hero.imageUrl.includes('blue_sky_moon_1779892119976.png') || hero.imageUrl.includes('vollmond-major-language-2027.webp')) ? defaultHeroImage : hero.imageUrl}
+                    alt="외고 전공어 전문학원 폴몬트 · 2027 겨울방학 강사진 안내"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto block object-contain transition-transform duration-500 hover:scale-105"
                   />

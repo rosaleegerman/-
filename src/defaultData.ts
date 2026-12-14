@@ -8,7 +8,7 @@ import { WebsiteData } from './types';
 export const DEFAULT_WEBSITE_DATA: WebsiteData = {
   "seo": {
     "metaTitle": "VOLLMOND EDU 폴몬트 에듀",
-    "metaDescription": "외고 내신 전문 학원\n영어/수학/독일어/스페인어/프랑스어/러시아어/일본어/중국어",
+    "metaDescription": "외고 전공어 전문학원 · 독일어/스페인어/프랑스어/중국어",
     "kakaoLink": "https://open.kakao.com/o/sdAs14Xh",
     "instagramLink": "https://www.instagram.com/vollmond_institute",
     "youtubeLink": "https://youtube.com/@vollmond_institute",
@@ -29,7 +29,7 @@ export const DEFAULT_WEBSITE_DATA: WebsiteData = {
     "subtitle": "분야 별 평균 10년 이상 검증된 전문가들이 제안하는\n외고 내신 공부의 정도(正道)",
     "ctaText": "수업 정보",
     "ctaLink": "#contact",
-    "imageUrl": "/assets/images/blue_sky_moon_1779892119976.png"
+    "imageUrl": "/assets/images/vollmond-major-language-2027.webp"
   },
   "features": [
     {
