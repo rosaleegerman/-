@@ -1559,7 +1559,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                         {
                           subject: '프랑스어',
                           teacher: '엠마 T',
-                          desc: '대일외고 43기 토요일 14:00–17:00\n대일외고 42기 토요일 10:00–13:00\n대일외고 44기 토요일 18:00–21:00',
+                          desc: '대일외고 43기 토요일 14:00–17:00\n대일외고 44기 토요일 10:00–13:00',
                           price: '350,000원',
                         },
                         {
