@@ -7,7 +7,7 @@ import React, { useState, useEffect } from 'react';
 import { WebsiteData, DeviceViewMode, CMSPost, BoardPost, Notice, AttachmentItem } from '../types';
 import * as Icons from 'lucide-react';
 import { daeilAdmissionNotice } from '../daeilAdmissionNotice';
-import defaultHeroImage from '../../public/assets/images/blue_sky_moon_1779892119976.png';
+import defaultHeroImage from '../../public/assets/images/vollmond-major-language-2027.webp';
 import kakaotalkQrCode from '../../public/assets/images/kakaotalk_qr_code_1779893911603.png';
 
 import { 
@@ -1110,8 +1110,8 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                   }}
                 >
                   <img 
-                    src={hero.imageUrl && (hero.imageUrl.includes('blue_sky_moon_1779892119976.png') || hero.imageUrl.endsWith('blue_sky_moon_1779892119976.png')) ? defaultHeroImage : hero.imageUrl} 
-                    alt="Hero Graphics" 
+                    src={hero.imageUrl && (hero.imageUrl.includes('blue_sky_moon_1779892119976.png') || hero.imageUrl.includes('vollmond-major-language-2027.webp')) ? defaultHeroImage : hero.imageUrl}
+                    alt="외고 전공어 전문학원 폴몬트 · 2027 겨울방학 강사진 안내"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto block object-contain transition-transform duration-500 hover:scale-105"
                   />
@@ -1130,7 +1130,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
           <div className="mx-auto max-w-4xl [&_strong]:font-bold [&_strong]:text-blue-800">
             <h2 className="text-2xl font-bold md:text-3xl" style={{ color: theme.textColor }}>학원 소개</h2>
             <p className="mt-3 text-lg font-semibold md:text-xl" style={{ color: theme.textColor }}>
-              <strong>외고 전공어와 수학</strong>에 집중합니다
+              <strong>외고 전공어 전문학원</strong>, 폴몬트
             </p>
             <div className="mt-8 divide-y" style={{ color: theme.textColor, borderColor: `${theme.primaryColor}35` }}>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1139,8 +1139,8 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </div>
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">외고에서 쌓아야 할 실력에 집중합니다</h3>
-                  <p><strong>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다.</strong> 두 학원 모두 <strong>성신여대입구역</strong> 가까이에 있으며, <strong>대일외고와 이화외고</strong> 학생들의 전공어와 수학을 전문으로 지도합니다.</p>
-                  <p>외고에서는 학교와 학년의 교육과정에 따라 전공어에 배정된 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다. <strong>고교학점제</strong> 아래에서 <strong>과목 선택과 내신 관리</strong>를 함께 고민해야 하는 만큼, 폴몬트는 전공어와 수학을 입학 준비 단계부터 차근차근 지도합니다. 첫 학기에 익힌 문법과 어휘가 이후의 독해와 작문을 뒷받침하고, 수학의 기본 개념이 다음 단원의 풀이로 이어지도록 학기마다 필요한 기초를 짚습니다.</p>
+                  <p><strong>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다.</strong> 두 학원 모두 <strong>성신여대입구역</strong> 가까이에 있으며, <strong>대일외고와 이화외고</strong> 학생들의 <strong>전공어 내신</strong>을 전문으로 지도합니다.</p>
+                  <p>외고에서는 학교와 학년의 교육과정에 따라 전공어에 배정된 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다. <strong>고교학점제</strong> 아래에서 <strong>과목 선택과 내신 관리</strong>를 함께 고민해야 하는 만큼, 폴몬트는 전공어를 입학 준비 단계부터 차근차근 지도합니다. 첫 학기에 익힌 문법과 어휘가 이후의 독해와 작문을 뒷받침하고, 배운 내용을 낯선 지문과 서술형 문제에도 적용할 수 있도록 학기마다 필요한 기초를 짚습니다.</p>
                 </div>
               </article>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[minmax(0,1fr)_10rem] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1150,7 +1150,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">학교별 시험을 연구하고, 배운 것을 답안으로 연결합니다</h3>
                   <p>외국어 실력은 전공어 수업의 출발점입니다. 외고 내신을 지도하려면 같은 문법이라도 학교마다 어떤 문맥에서 묻는지, 서술형에서 어떤 형태와 표현을 요구하는지 살펴 수업에 반영해야 합니다. 폴몬트 <strong>전임 강사진</strong>은 <strong>학교별 시험 범위와 기출 문항</strong>을 분석하고, 학생이 낯선 문장에서도 배운 원리를 적용할 수 있도록 연습 자료를 직접 만듭니다.</p>
-                  <p>수학에서도 풀이를 설명하는 데서 수업이 끝나지 않습니다. 문제의 조건을 읽고 어떤 개념을 적용할지 판단하며, <strong>풀이의 각 단계</strong>를 스스로 설명하도록 지도합니다. 오답을 볼 때도 개념을 잘못 이해했는지, 조건을 빠뜨렸는지, 계산 과정에서 실수했는지를 살펴 다음 연습에 반영합니다.</p>
+                  <p>전공어 수업은 문법 규칙과 해석을 설명하는 데서 끝나지 않습니다. 문장의 구조와 문맥을 읽고 어떤 표현을 선택할지 판단하며, <strong>답의 근거</strong>를 스스로 설명하도록 지도합니다. 오답을 볼 때도 문법을 잘못 이해했는지, 어휘의 의미를 놓쳤는지, 서술형 답안에서 필요한 표현이 빠졌는지를 살펴 다음 연습에 반영합니다.</p>
                 </div>
               </article>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1533,18 +1533,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     <div className="space-y-3.5">
                       {[
                         {
-                          subject: '수학',
-                          teacher: '장은미 T',
-                          desc: '대일외고 44기\n수요일 10:00–14:00 (간식 시간 20분 포함, 간식은 개별 해결)\n토요일 19:30–22:00\n클리닉 매주 월요일 (2~3시간 예정)',
-                          price: '450,000원',
-                        },
-                        {
-                          subject: '수학 · 수능반',
-                          teacher: '장은미 T',
-                          desc: '이화외고 34기\n토요일 17:00–19:30\n월요일 19:00–22:00',
-                          price: '450,000원',
-                        },
-                        {
                           subject: '독일어',
                           teacher: '이로사 T',
                           desc: '대일외고 44기 토요일 10:00–13:00\n대일외고 43기 토요일 14:00–17:00\n대일외고 42기 토요일 18:30–21:30\n이화외고 36기 월요일 10:00–13:00',
@@ -1567,6 +1555,12 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                           teacher: '최수원 T',
                           desc: '예비 2학년 + 모의고사 대비반 토요일 09:00–12:00\n예비 2학년 + HSK 과정반 일요일 09:00–12:00\n예비 1학년 토요일 14:00–17:00',
                           price: '350,000원',
+                        },
+                        {
+                          subject: '수학 · 수능반',
+                          teacher: '장은미 T',
+                          desc: '이화외고 34기\n토요일 17:00–19:30\n월요일 19:00–22:00',
+                          price: '450,000원',
                         },
                       ].map((item, idx) => (
                         <div 

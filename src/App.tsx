@@ -37,6 +37,9 @@ export default function App() {
         if (parsed.seo && parsed.seo.emailLink === 'hello@apricot-studio.com') {
           parsed.seo.emailLink = 'rosa.lee.german@gmail.com';
         }
+        if (parsed.seo?.metaDescription === '외고 내신 전문 학원\n영어/수학/독일어/스페인어/프랑스어/러시아어/일본어/중국어') {
+          parsed.seo.metaDescription = DEFAULT_WEBSITE_DATA.seo.metaDescription;
+        }
         // 과거 데이터에 stats 필드가 빠져있거나 업데이트가 필요할 경우 무조건 새로운 데이터로 덮어씁니다.
         if (!parsed.stats || parsed.stats.length === 0) {
           parsed.stats = DEFAULT_WEBSITE_DATA.stats;
@@ -81,7 +84,7 @@ export default function App() {
             parsed.hero.subtitle = parsed.hero.subtitle.replace(/LUNA/gi, 'VOLLMOND');
           }
           if (!parsed.hero.imageUrl || parsed.hero.imageUrl.includes('photo-1618005182384-a83a8bd57fbe') || parsed.hero.imageUrl.includes('hero_vollmond_full_moon_1779890984787.png') || parsed.hero.imageUrl.includes('/src/assets/images/') || parsed.hero.imageUrl.includes('blue_sky_moon_1779892119976.png')) {
-            parsed.hero.imageUrl = '/assets/images/blue_sky_moon_1779892119976.png';
+            parsed.hero.imageUrl = '/assets/images/vollmond-major-language-2027.webp';
           }
         }
         // 기존의 브랜드 디자인으로 들어간 핵심 기능을 폴몬트 학원용 특화 기능으로 마이그레이션합니다.
