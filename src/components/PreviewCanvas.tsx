@@ -1601,18 +1601,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                     <div className="space-y-3.5">
                       {[
                         {
-                          subject: '독일어 첫 시작반',
-                          teacher: '이로사 T',
-                          desc: '1/4 개강 · 8주 과정\n매주 월·수요일 14:00–15:30',
-                          price: '250,000원',
-                        },
-                        {
-                          subject: '독일어 자격증 시작반 (A2)',
-                          teacher: '이로사 T',
-                          desc: '1/4 개강 · 8주 과정\n매주 월·수요일 17:00–19:00',
-                          price: '290,000원',
-                        },
-                        {
                           subject: '독일어 자격증 합격반 (B1)',
                           teacher: '이로사 T',
                           desc: '1/5 개강 · 8주 과정\n매주 화·목요일 16:00–18:30',
