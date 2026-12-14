@@ -1127,10 +1127,10 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
           className="px-6 py-12 border-b md:py-16"
           style={{ borderColor: `${theme.primaryColor}10` }}
         >
-          <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-4xl [&_strong]:font-bold [&_strong]:text-blue-800">
             <h2 className="text-2xl font-bold md:text-3xl" style={{ color: theme.textColor }}>학원 소개</h2>
             <p className="mt-3 text-lg font-semibold md:text-xl" style={{ color: theme.textColor }}>
-              외고 전공어와 수학에 집중합니다
+              <strong>외고 전공어와 수학</strong>에 집중합니다
             </p>
             <div className="mt-8 divide-y" style={{ color: theme.textColor, borderColor: `${theme.primaryColor}35` }}>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1139,8 +1139,8 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </div>
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">외고에서 쌓아야 할 실력에 집중합니다</h3>
-                  <p>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다. 두 학원 모두 성신여대입구역 가까이에 있으며, 대일외고와 이화외고 학생들의 전공어와 수학을 전문으로 지도합니다.</p>
-                  <p>외고에서는 학교와 학년의 교육과정에 따라 전공어에 배정된 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다. 고교학점제 아래에서 과목 선택과 내신 관리를 함께 고민해야 하는 만큼, 폴몬트는 전공어와 수학을 입학 준비 단계부터 차근차근 지도합니다. 첫 학기에 익힌 문법과 어휘가 이후의 독해와 작문을 뒷받침하고, 수학의 기본 개념이 다음 단원의 풀이로 이어지도록 학기마다 필요한 기초를 짚습니다.</p>
+                  <p>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다. 두 학원 모두 <strong>성신여대입구역</strong> 가까이에 있으며, <strong>대일외고와 이화외고</strong> 학생들의 전공어와 수학을 전문으로 지도합니다.</p>
+                  <p>외고에서는 학교와 학년의 교육과정에 따라 전공어에 배정된 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다. <strong>고교학점제</strong> 아래에서 <strong>과목 선택과 내신 관리</strong>를 함께 고민해야 하는 만큼, 폴몬트는 전공어와 수학을 입학 준비 단계부터 차근차근 지도합니다. 첫 학기에 익힌 문법과 어휘가 이후의 독해와 작문을 뒷받침하고, 수학의 기본 개념이 다음 단원의 풀이로 이어지도록 학기마다 필요한 기초를 짚습니다.</p>
                 </div>
               </article>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[minmax(0,1fr)_10rem] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1149,8 +1149,8 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </div>
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">학교별 시험을 연구하고, 배운 것을 답안으로 연결합니다</h3>
-                  <p>외국어 실력은 전공어 수업의 출발점입니다. 외고 내신을 지도하려면 같은 문법이라도 학교마다 어떤 문맥에서 묻는지, 서술형에서 어떤 형태와 표현을 요구하는지 살펴 수업에 반영해야 합니다. 폴몬트 전임 강사진은 학교별 시험 범위와 기출 문항을 분석하고, 학생이 낯선 문장에서도 배운 원리를 적용할 수 있도록 연습 자료를 직접 만듭니다.</p>
-                  <p>수학에서도 풀이를 설명하는 데서 수업이 끝나지 않습니다. 문제의 조건을 읽고 어떤 개념을 적용할지 판단하며, 풀이의 각 단계를 스스로 설명하도록 지도합니다. 오답을 볼 때도 개념을 잘못 이해했는지, 조건을 빠뜨렸는지, 계산 과정에서 실수했는지를 살펴 다음 연습에 반영합니다.</p>
+                  <p>외국어 실력은 전공어 수업의 출발점입니다. 외고 내신을 지도하려면 같은 문법이라도 학교마다 어떤 문맥에서 묻는지, 서술형에서 어떤 형태와 표현을 요구하는지 살펴 수업에 반영해야 합니다. 폴몬트 <strong>전임 강사진</strong>은 <strong>학교별 시험 범위와 기출 문항</strong>을 분석하고, 학생이 낯선 문장에서도 배운 원리를 적용할 수 있도록 연습 자료를 직접 만듭니다.</p>
+                  <p>수학에서도 풀이를 설명하는 데서 수업이 끝나지 않습니다. 문제의 조건을 읽고 어떤 개념을 적용할지 판단하며, <strong>풀이의 각 단계</strong>를 스스로 설명하도록 지도합니다. 오답을 볼 때도 개념을 잘못 이해했는지, 조건을 빠뜨렸는지, 계산 과정에서 실수했는지를 살펴 다음 연습에 반영합니다.</p>
                 </div>
               </article>
               <article className="grid items-center gap-5 py-7 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10" style={{ borderColor: `${theme.primaryColor}35` }}>
@@ -1159,14 +1159,14 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </div>
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">학생 한 사람의 답안을 끝까지 읽습니다</h3>
-                  <p>같은 반에서 같은 설명을 들어도 학생마다 막히는 지점은 다릅니다. 문법 규칙을 설명할 수 있어도 직접 문장을 쓸 때 어미를 놓치는 학생이 있고, 풀이를 이해하고도 혼자 문제를 풀면 첫 단계에서 막히는 학생이 있습니다. 폴몬트는 학생이 실제로 쓴 답안과 풀이를 읽어 어디에서 어려움을 겪는지 파악하고, 다음에 무엇을 연습해야 할지 구체적으로 짚어 줍니다.</p>
+                  <p>같은 반에서 같은 설명을 들어도 학생마다 막히는 지점은 다릅니다. 문법 규칙을 설명할 수 있어도 직접 문장을 쓸 때 어미를 놓치는 학생이 있고, 풀이를 이해하고도 혼자 문제를 풀면 첫 단계에서 막히는 학생이 있습니다. 폴몬트는 <strong>학생이 실제로 쓴 답안과 풀이</strong>를 읽어 어디에서 어려움을 겪는지 파악하고, 다음에 무엇을 연습해야 할지 구체적으로 짚어 줍니다.</p>
                   <p>전임 강사진에게 교실 밖의 시간도 수업의 일부입니다. 이번 수업에서 학생들이 어려워한 부분을 되짚고 다음 수업의 자료와 설명을 다듬습니다. 한 번 틀린 문제를 학생이 자기 말로 설명하고, 비슷한 문제를 만났을 때 스스로 해결할 수 있도록 다시 확인합니다. 학생의 성장을 함께 책임진다는 말은 폴몬트에서 이런 구체적인 일들을 꾸준히 해 나간다는 뜻입니다.</p>
                 </div>
               </article>
             </div>
             <div className="mt-6 rounded-lg border-l-4 px-5 py-4" style={{ borderColor: theme.primaryColor, backgroundColor: `${theme.primaryColor}12`, color: theme.textColor }}>
               <h3 className="text-base font-bold md:text-lg">대일외고 전공어 내신 1등급 배출</h3>
-              <p className="mt-1.5 text-sm leading-relaxed">대일외고 42기와 43기에서 폴몬트 수강생이 독일어 내신 만점과 1등급 성과를 냈습니다.</p>
+              <p className="mt-1.5 text-sm leading-relaxed">대일외고 42기와 43기에서 폴몬트 수강생이 <strong>독일어 내신 만점과 1등급</strong> 성과를 냈습니다.</p>
             </div>
           </div>
           <div className="mx-auto mt-8 grid max-w-4xl grid-cols-3 gap-4 text-center" onClick={() => onFocusSection('hero')}>
