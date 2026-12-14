@@ -1553,7 +1553,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                         {
                           subject: '스페인어',
                           teacher: '디오 T',
-                          desc: '대일외고 42기 토요일 09:30–12:30\n대일외고 44기 토요일 13:00–16:00\n대일외고 43기 토요일 18:30–21:30',
+                          desc: '대일외고 42기 토요일 09:30–12:30\n대일외고 44기 토요일 13:30–16:30\n대일외고 43기 토요일 18:30–21:30',
                           price: '350,000원',
                         },
                         {
@@ -1565,7 +1565,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                         {
                           subject: '중국어',
                           teacher: '최수원 T',
-                          desc: '예비 2학년 + HSK 과정반 일요일 09:00–12:00\n예비 1학년 토요일 14:00–17:00',
+                          desc: '예비 2학년 + 모의고사 대비반 토요일 09:00–12:00\n예비 2학년 + HSK 과정반 일요일 09:00–12:00\n예비 1학년 토요일 14:00–17:00',
                           price: '350,000원',
                         },
                       ].map((item, idx) => (
