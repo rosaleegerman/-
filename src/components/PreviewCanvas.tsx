@@ -1139,7 +1139,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                 </div>
                 <div className="space-y-3 text-sm leading-relaxed md:text-base">
                   <h3 className="text-lg font-bold md:text-xl">외고에서 쌓아야 할 실력에 집중합니다</h3>
-                  <p>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다. 두 학원 모두 <strong>성신여대입구역</strong> 가까이에 있으며, <strong>대일외고와 이화외고</strong> 학생들의 전공어와 수학을 전문으로 지도합니다.</p>
+                  <p><strong>주식회사 폴몬트교육과 살롱드폴몬트학원은 하나의 교육 브랜드입니다.</strong> 두 학원 모두 <strong>성신여대입구역</strong> 가까이에 있으며, <strong>대일외고와 이화외고</strong> 학생들의 전공어와 수학을 전문으로 지도합니다.</p>
                   <p>외고에서는 학교와 학년의 교육과정에 따라 전공어에 배정된 수업 시수가 국어·영어·수학 등 주요 교과보다 많아지기도 합니다. <strong>고교학점제</strong> 아래에서 <strong>과목 선택과 내신 관리</strong>를 함께 고민해야 하는 만큼, 폴몬트는 전공어와 수학을 입학 준비 단계부터 차근차근 지도합니다. 첫 학기에 익힌 문법과 어휘가 이후의 독해와 작문을 뒷받침하고, 수학의 기본 개념이 다음 단원의 풀이로 이어지도록 학기마다 필요한 기초를 짚습니다.</p>
                 </div>
               </article>
