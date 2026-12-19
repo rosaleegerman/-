@@ -9,6 +9,7 @@ import { WebsiteData, DeviceViewMode } from './types';
 import { DEFAULT_WEBSITE_DATA } from './defaultData';
 import AdminPanel from './components/AdminPanel';
 import PreviewCanvas from './components/PreviewCanvas';
+import AdmissionCelebrationPopup from './components/AdmissionCelebrationPopup';
 import * as Icons from 'lucide-react';
 
 const STORAGE_KEY = 'apricot_builder_standalone_data_v3';
@@ -192,6 +193,7 @@ export default function App() {
         className="min-h-screen flex flex-col font-sans overflow-x-hidden antialiased"
         style={{ backgroundColor: data.theme.backgroundColor }}
       >
+        <AdmissionCelebrationPopup />
         {/* 일반 방문자용 100% 깔끔한 풀 스크린 랜딩 페이지 */}
         <div className="flex-1 w-full">
           <PreviewCanvas 
