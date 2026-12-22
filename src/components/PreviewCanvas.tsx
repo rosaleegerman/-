@@ -1597,7 +1597,7 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                         {
                           subject: '독일어 자격증 합격반 (B1)',
                           teacher: '이로사 T',
-                          desc: '1/5 개강 · 8주 과정\n매주 화·목요일 16:00–18:30',
+                          desc: '1/5 개강 · 8주 과정\n매주 화·목요일 13:00–15:30',
                           price: '320,000원',
                         },
                         {
