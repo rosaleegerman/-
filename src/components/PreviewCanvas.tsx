@@ -1537,11 +1537,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                           <p className="mt-1 block pl-3 text-blue-100/90">개학 후에는 학교별로 분반합니다.</p>
                         </li>
                         <li>
-                          <p className="font-bold">• 내신반 개강일 변경</p>
-                          <p className="mt-1 pl-3 text-blue-100/90">2027년 1월 2일(토) → 1월 9일(토)</p>
-                          <p className="mt-1 pl-3 text-blue-100/90">1월 2일(토) 대일외고 신입생 오리엔테이션 일정으로 인해, 내신반 개강을 1월 9일(토)로 연기합니다.</p>
-                        </li>
-                        <li>
                           <p className="font-bold">• 설 연휴 수업 안내</p>
                           <p className="mt-1 pl-3 text-blue-100/90">2월 6일(토)은 휴강 없이 정상 수업합니다.</p>
                         </li>
