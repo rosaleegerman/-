@@ -1529,11 +1529,22 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: theme.primaryColor }}></span>
                       내신 대비반 정규 시간표
                     </h3>
-                    <div className="mb-5 rounded-lg border border-blue-400/40 bg-blue-950/40 px-4 py-3 text-sm leading-relaxed text-blue-100">
-                      <p className="mb-3 border-b border-blue-400/30 pb-3 font-bold">외고 신입생은 겨울방학 특강 학교 상관 없이 수강 가능 / 개학 후 학교 별 분반</p>
-                      <p className="font-bold">내신반 개강일 변경: 2027년 1월 9일(토)</p>
-                      <p className="mt-1 text-blue-100/90">기존 1월 2일(토)에서 1월 9일(토)로 개강이 연기되었습니다.</p>
-                      <p className="mt-2 font-bold">2월 6일(토)은 설 연휴에도 휴강 없이 정상 수업합니다.</p>
+                    <div className="mb-5 rounded-lg border border-blue-400/40 bg-blue-950/40 px-4 py-4 text-sm leading-relaxed text-blue-100">
+                      <ul className="space-y-4 break-keep">
+                        <li>
+                          <p className="font-bold">• 신입생 겨울방학 특강 안내</p>
+                          <p className="mt-1 pl-3 text-blue-100/90">외고 신입생은 학교와 관계없이 수강할 수 있습니다.</p>
+                          <p className="pl-3 text-blue-100/90">개학 후에는 학교별로 분반합니다.</p>
+                        </li>
+                        <li>
+                          <p className="font-bold">• 내신반 개강일 변경</p>
+                          <p className="mt-1 pl-3 text-blue-100/90">2027년 1월 2일(토) → 1월 9일(토)</p>
+                        </li>
+                        <li>
+                          <p className="font-bold">• 설 연휴 수업 안내</p>
+                          <p className="mt-1 pl-3 text-blue-100/90">2월 6일(토)은 휴강 없이 정상 수업합니다.</p>
+                        </li>
+                      </ul>
                     </div>
                     
                     <div className="space-y-3.5">
@@ -1605,18 +1616,6 @@ export default function PreviewCanvas({ data, viewMode, onFocusSection, onUpdate
                           teacher: '이로사 T',
                           desc: '1/5 개강 · 8주 과정\n매주 화·목요일 13:00–15:30',
                           price: '320,000원',
-                        },
-                        {
-                          subject: '스페인어 A2',
-                          teacher: '디오 T',
-                          desc: '매주 화·목요일 19:00–20:30',
-                          price: '300,000원',
-                        },
-                        {
-                          subject: '스페인어 B1',
-                          teacher: '디오 T',
-                          desc: '매주 월·수요일 19:00–20:30',
-                          price: '300,000원',
                         },
                       ].map((item, idx) => (
                         <div 
